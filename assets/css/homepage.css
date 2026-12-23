@@ -81,6 +81,10 @@ details { margin-top: 14px; }
 summary { color: var(--link); cursor: pointer; }
 summary:hover { color: var(--accent); }
 details .facts { margin-top: 10px; }
+.full-list { margin-top: 0; }
+.full-list .group:first-of-type { margin-top: 16px; }
+.full-list .less, .full-list[open] .more { display: none; }
+.full-list[open] .less { display: inline; }
 
 footer { margin-top: 40px; color: var(--muted); font-size: .9rem; text-align: center; }
 footer a { text-decoration: underline; }
@@ -107,5 +111,6 @@ footer a { text-decoration: underline; }
   .row .when { order: 0; }
   hr { margin: 20px 0 16px; border-top: 1px solid var(--line); background: none; }
   h2, .group { break-after: avoid; }
+  .full-list summary { display: none; }
   .pub, .papers li, .news li, .row { break-inside: avoid; }
 }

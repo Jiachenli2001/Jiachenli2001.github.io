@@ -267,6 +267,8 @@
     <hr>
     <section id="all-publications">
       <h2>All Publications</h2>
+      <details class="full-list">
+        <summary><span class="more">Expand all</span><span class="less">Collapse all</span></summary>
       <h3 class="group">Journal papers</h3>
       <ul class="papers">
         <li><span class="title">AURORA: Autonomous Updating of ROM and Controller via Recursive Adaptation</span><br><strong>Jiachen Li</strong>, Shihao Li, Dongmei Chen<br>Journal of Dynamic Systems, Measurement, and Control, e70016, 2026&nbsp;· <span class="links"><a href="https://arxiv.org/pdf/2511.07768">pdf</a> | <a href="https://arxiv.org/abs/2511.07768">arXiv</a> | <a href="https://doi.org/10.1002/jdsm.70016">publisher</a></span></li>
@@ -317,6 +319,7 @@
         <li id="spc"><span class="title">Smart Predict-Then-Control: Control-Aware Surrogate Refinement for System Identification</span><br><strong>Jiachen Li</strong>, Shihao Li, Dongmei Chen<br>arXiv preprint, June 2025&nbsp;· <span class="links"><a href="https://arxiv.org/pdf/2506.11279">pdf</a> | <a href="https://arxiv.org/abs/2506.11279">arXiv</a></span></li>
       </ul>
       <p class="note">* Equal contribution</p>
+      </details>
     </section>
 
     <hr>
@@ -389,6 +392,24 @@
         button.setAttribute('aria-expanded', String(!entry.hidden));
       });
     });
+    // a link to a paper inside the folded list opens the list first
+    function unfold(id) {
+      var target = id && document.getElementById(id), fold = target && target.closest('details');
+      if (!fold || fold.open) return null;
+      fold.open = true;
+      return target;
+    }
+    function follow() {
+      var target = unfold(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link) unfold(link.getAttribute('href').slice(1));
+    });
+    window.addEventListener('hashchange', follow);
+    window.addEventListener('beforeprint', function () { document.querySelector('.full-list').open = true; });
+    follow();
   </script>
 </body>
 </html>
